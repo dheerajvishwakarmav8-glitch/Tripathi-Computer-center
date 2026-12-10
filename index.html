@@ -3,154 +3,340 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dr. J.P. Tripathi Management & Technology Center, Lambhua, Sultanpur. Computer courses including CCC, DCA, ADCA, Tally, Advanced Excel and Typing.">
-  <meta name="theme-color" content="#0b0b0b">
-  <title>Dr. J.P. Tripathi | Management & Technology Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Dr. J.P. Tripathi Management & Technology Center, Lambhua, Sultanpur, Uttar Pradesh. Practical computer and digital skills training.">
+  <meta name="theme-color" content="#101827">
+  <title>Dr. J.P. Tripathi Management & Technology Center</title>
+  <style>
+    :root{
+      --navy:#101827;--navy2:#172338;--gold:#d8b56d;--gold2:#f0d79e;
+      --ink:#172033;--muted:#647084;--paper:#f7f8fb;--white:#fff;
+      --line:#e7eaf0;--shadow:0 18px 55px rgba(16,24,39,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topbar{background:#0b1220;color:#dbe2ee;font-size:13px;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(16,24,39,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1)}
+    .nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;min-width:0}
+    .brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#172033;font-weight:900;font-size:20px;flex:none}
+    .brand-name{font-family:Georgia,serif;font-weight:700;font-size:16px;line-height:1.25}
+    .brand-name small{display:block;color:#d8b56d;font:700 10px Arial,sans-serif;letter-spacing:1.4px;margin-top:4px}
+    .nav-links{display:flex;align-items:center;gap:24px;color:#e8edf5;font-size:14px}
+    .nav-links a:hover{color:var(--gold2)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 20px;background:var(--gold);color:#172033;font-weight:800;cursor:pointer;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);background:var(--gold2)}
+    .menu-toggle{display:none;background:transparent;border:1px solid #526078;color:#fff;border-radius:10px;padding:8px 12px;font-size:22px}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,rgba(216,181,109,.18),transparent 30%),linear-gradient(130deg,#101827,#1b2c43);color:#fff;padding:92px 0 86px}
+    .hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(216,181,109,.22);border-radius:50%;right:-150px;bottom:-250px;box-shadow:0 0 0 45px rgba(216,181,109,.04),0 0 0 90px rgba(216,181,109,.03)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:30px;height:2px;background:var(--gold)}
+    h1,h2,h3{line-height:1.15;margin:0 0 18px}
+    h1{font-family:Georgia,serif;font-size:clamp(38px,5.3vw,66px);letter-spacing:-1.5px;margin-top:18px}
+    h1 em{color:var(--gold2);font-weight:400}
+    .hero p{color:#d4dce8;font-size:18px;max-width:650px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:11px 20px;color:#fff;font-weight:700}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+    .hero-card{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.17);border-radius:28px;padding:30px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+    .hero-card-top{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1.5px}
+    .hero-card h2{font:700 29px Georgia,serif;margin:22px 0 12px}
+    .hero-card p{font-size:15px;margin:0 0 22px}
+    .skill-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .skill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);padding:13px;border-radius:14px;font-size:13px}
+    .skill b{display:block;color:var(--gold2);font-size:17px;margin-bottom:3px}
+    .section{padding:82px 0}
+    .section-white{background:#fff}
+    .section-head{max-width:680px;margin:0 auto 42px;text-align:center}
+    .section-head .eyebrow{justify-content:center}
+    .section-head h2{font:700 clamp(30px,4vw,43px) Georgia,serif;margin:14px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+    .about-visual{min-height:370px;border-radius:28px;background:linear-gradient(145deg,#1a2b42,#101827);padding:28px;display:flex;align-items:end;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .about-visual:before,.about-visual:after{content:"";position:absolute;border:1px solid rgba(216,181,109,.35);border-radius:50%}
+    .about-visual:before{width:300px;height:300px;top:-95px;right:-65px}
+    .about-visual:after{width:210px;height:210px;top:-50px;right:-20px}
+    .visual-label{position:relative;z-index:1;color:#fff}
+    .visual-label span{color:var(--gold2);font-size:12px;letter-spacing:2px;font-weight:800}
+    .visual-label strong{display:block;font:700 32px Georgia,serif;margin-top:10px}
+    .about-copy h2{font:700 clamp(30px,4vw,42px) Georgia,serif}
+    .about-copy p{color:var(--muted)}
+    .check-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+    .check-list li{display:flex;gap:11px;align-items:flex-start}
+    .check-list li:before{content:"✓";width:23px;height:23px;border-radius:50%;background:#f5ead1;color:#8c6827;display:grid;place-items:center;font-weight:900;flex:none}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .course-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;transition:.25s;box-shadow:0 5px 22px rgba(16,24,39,.04)}
+    .course-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#e5d2a8}
+    .course-icon{width:48px;height:48px;border-radius:15px;background:#f6eedf;color:#8d692b;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+    .course-card h3{font:700 22px Georgia,serif;margin-bottom:9px}
+    .course-card p{color:var(--muted);font-size:14px;margin:0}
+    .course-tag{display:inline-block;margin-top:18px;padding:6px 10px;background:#f3f5f8;border-radius:99px;color:#586477;font-size:11px;font-weight:800}
+    .features{background:var(--navy);color:#fff}
+    .features .section-head p{color:#c0cad8}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:24px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.05)}
+    .feature span{font-size:25px;color:var(--gold2)}
+    .feature h3{font:700 20px Georgia,serif;margin:14px 0 8px}
+    .feature p{color:#c0cad8;font-size:14px;margin:0}
+    .cta-band{background:linear-gradient(110deg,#d8b56d,#f0d79e);padding:36px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .cta-band h2{font:700 30px Georgia,serif;margin:0 0 8px;color:#172033}
+    .cta-band p{margin:0;color:#4d493e}
+    .cta-band .btn{background:#172033;color:#fff;white-space:nowrap}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+    .contact-panel{background:var(--navy);color:#fff;border-radius:22px;padding:30px}
+    .contact-panel h3{font:700 25px Georgia,serif}
+    .contact-panel p{color:#c4cedc}
+    .contact-item{padding:15px 0;border-top:1px solid rgba(255,255,255,.13)}
+    .contact-item small{display:block;color:var(--gold2);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+    .contact-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+    .contact-form h3{font:700 25px Georgia,serif}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #dfe4ec;border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;background:#fbfcfe;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#c29b50;box-shadow:0 0 0 3px rgba(216,181,109,.16)}
+    .field{margin-bottom:15px}
+    textarea{min-height:115px;resize:vertical}
+    .form-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+    .site-footer{background:#0b1220;color:#c2ccda;padding:28px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+    .footer-row strong{color:#fff}
+    .back-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--gold);color:#172033;font-size:20px;cursor:pointer;box-shadow:var(--shadow);display:none}
+    .back-top.show{display:block}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#101827;padding:18px 22px 24px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #334155}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+      .nav-cta{margin-top:12px}
+      .menu-toggle{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding:70px 0}
+      .hero-card{max-width:560px}
+      .course-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 28px,1140px)}
+      .topbar .container{font-size:11px}
+      .brand-name{font-size:13px}
+      .brand-name small{font-size:9px}
+      .brand-mark{width:42px;height:42px}
+      .hero{padding:58px 0}
+      .hero p{font-size:16px}
+      .hero-card{padding:22px}
+      .section{padding:62px 0}
+      .course-grid,.feature-grid,.form-grid{grid-template-columns:1fr}
+      .about-visual{min-height:270px}
+      .cta-band{padding:26px;align-items:flex-start;flex-direction:column}
+      .cta-band h2{font-size:25px}
+      .contact-form,.contact-panel{padding:23px}
+    }
+  </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="container">
+      <span>📍 Lambhua, Sultanpur, Uttar Pradesh</span>
+      <span>Practical learning • Digital skills • Career-focused education</span>
+    </div>
+  </div>
+
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
+    <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Center home">
         <span class="brand-mark">JP</span>
-        <span class="brand-copy"><strong>DR. J.P. TRIPATHI</strong><small>MANAGEMENT & TECHNOLOGY CENTER</small></span>
+        <span class="brand-name">DR. J.P. TRIPATHI
+          <small>MANAGEMENT &amp; TECHNOLOGY CENTER</small>
+        </span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
-        <a class="nav-cta" href="#admission">Enquire Now <span>↗</span></a>
-      </div>
-    </nav>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a>
+        <a href="#why-us">Why Choose Us</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Enquire Now ↗</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-glow"></div>
       <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow"><span></span> LEARN • PRACTICE • GROW</p>
-          <h1>Build Your Future<br>With <em>Digital Skills.</em></h1>
-          <p class="hero-lead">Learn practical computer skills and take your next step with confidence at Dr. J.P. Tripathi Management & Technology Center.</p>
+        <div>
+          <span class="eyebrow">Learn • Practice • Grow</span>
+          <h1>Build Your Future With <em>Digital Skills.</em></h1>
+          <p>Learn practical computer skills and take your next step with confidence at Dr. J.P. Tripathi Management &amp; Technology Center.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#courses">Explore Courses <span>↗</span></a>
-            <a class="btn btn-outline" href="#about">Discover Our Center</a>
+            <a class="btn" href="#courses">Explore Courses ↗</a>
+            <a class="btn-outline" href="#about">Discover Our Center</a>
           </div>
-          <div class="hero-note"><span class="note-line"></span><span>Quality learning. Practical knowledge. A brighter tomorrow.</span></div>
         </div>
-        <div class="hero-art" aria-label="Decorative technology illustration">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="art-card">
-            <div class="art-top"><span class="live-dot"></span><span>YOUR LEARNING JOURNEY</span><span class="art-dots">•••</span></div>
-            <div class="screen-icon"><div class="screen-window"><span></span><span></span><span></span><b>&lt;/&gt;</b></div><div class="screen-stand"></div></div>
-            <div class="art-caption"><small>SKILLS FOR TOMORROW</small><strong>Think. Learn. Achieve.</strong></div>
-            <div class="art-tags"><span>CCC</span><span>ADCA</span><span>EXCEL</span></div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span>YOUR LEARNING JOURNEY</span><span>✦ ✦ ✦</span></div>
+          <h2>Skills for tomorrow.</h2>
+          <p>Think. Learn. Achieve. Build useful knowledge through structured learning and hands-on practice.</p>
+          <div class="skill-list">
+            <div class="skill"><b>01</b>Start learning</div>
+            <div class="skill"><b>06</b>Career-focused courses*</div>
+            <div class="skill"><b>∞</b>Keep improving</div>
+            <div class="skill"><b>✦</b>Practical learning</div>
           </div>
-          <div class="floating-chip chip-one">✦ Practical Learning</div>
-          <div class="floating-chip chip-two"><b>01</b> Start learning today</div>
+          <p style="font-size:11px;margin:16px 0 0;color:#aeb9c8">*Course availability and details should be confirmed with the center.</p>
         </div>
-      </div>
-      <div class="hero-bottom container"><span> LAMBHUA, SULTANPUR, UTTAR PRADESH</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <section class="stats-strip">
-      <div class="container stats-grid">
-        <div><strong>06</strong><span>Career-focused courses</span></div>
-        <div><strong>01</strong><span>Goal: Your progress</span></div>
-        <div><strong>∞</strong><span>Opportunities to learn</span></div>
       </div>
     </section>
 
-    <section class="section about-section" id="about">
+    <section class="section section-white" id="about">
       <div class="container about-grid">
-        <div class="section-kicker">ABOUT OUR CENTER <span></span></div>
-        <div class="about-copy">
-          <h2>Knowledge that moves<br><em>you forward.</em></h2>
-          <p class="section-lead">Welcome to Dr. J.P. Tripathi Management & Technology Center, located in Lambhua, Sultanpur, Uttar Pradesh.</p>
-          <p>Our aim is to help learners build useful computer and digital skills through structured learning and practice. Whether you are beginning your computer journey or improving your office skills, explore a course that matches your goals.</p>
-          <a class="text-link" href="#contact">Get in touch <span>→</span></a>
+        <div class="about-visual">
+          <div class="visual-label"><span>WELCOME TO OUR CENTER</span><strong>Knowledge that moves you forward.</strong></div>
         </div>
-        <div class="about-panel">
-          <div class="panel-symbol">✳</div>
-          <p>LEARN WITH PURPOSE</p>
-          <h3>Turn your curiosity<br>into capability.</h3>
-          <span class="panel-rule"></span>
-          <small>DR. J.P. TRIPATHI MANAGEMENT & TECHNOLOGY CENTER</small>
+        <div class="about-copy">
+          <span class="eyebrow">About our center</span>
+          <h2>Learn with purpose. Grow with confidence.</h2>
+          <p>Welcome to Dr. J.P. Tripathi Management &amp; Technology Center, located in Lambhua, Sultanpur, Uttar Pradesh.</p>
+          <p>Our aim is to help learners build useful computer and digital skills through structured learning and practical knowledge.</p>
+          <ul class="check-list">
+            <li>Computer and digital skills learning</li>
+            <li>Practice-focused approach to build confidence</li>
+            <li>A learning environment for students and beginners</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section courses-section" id="courses">
+    <section class="section" id="courses">
       <div class="container">
-        <div class="section-heading">
-          <div><div class="section-kicker">WHAT YOU CAN LEARN <span></span></div><h2>Explore our <em>courses.</em></h2></div>
-          <p>Build confidence with essential computer, accounting and office productivity skills.</p>
+        <div class="section-head">
+          <span class="eyebrow">What you can learn</span>
+          <h2>Explore Our Courses</h2>
+          <p>Choose a learning path that matches your goals. Ask the center about current batches, duration, eligibility and fees.</p>
         </div>
         <div class="course-grid">
-          <article class="course-card"><div class="course-number">01</div><div class="course-icon">⌘</div><h3>CCC</h3><p>Learn essential computer fundamentals and everyday digital skills.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
-          <article class="course-card"><div class="course-number">02</div><div class="course-icon">▣</div><h3>DCA</h3><p>Develop a foundation in computer applications and productivity tools.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
-          <article class="course-card featured"><div class="course-number">03</div><div class="course-icon">✧</div><h3>ADCA</h3><p>Explore advanced computer applications and practical office skills.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
-          <article class="course-card"><div class="course-number">04</div><div class="course-icon">▤</div><h3>Tally</h3><p>Understand accounting workflows and business record management.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
-          <article class="course-card"><div class="course-number">05</div><div class="course-icon">▦</div><h3>Advanced Excel</h3><p>Practice spreadsheets, formulas, data handling and reporting.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
-          <article class="course-card"><div class="course-number">06</div><div class="course-icon">⌨</div><h3>Typing</h3><p>Improve keyboard familiarity, accuracy and typing confidence.</p><a href="#admission">Enquire about course <span>↗</span></a></article>
+          <article class="course-card"><div class="course-icon">⌨</div><h3>CCC</h3><p>Build a foundation in computer concepts and everyday digital skills.</p><span class="course-tag">Computer fundamentals</span></article>
+          <article class="course-card"><div class="course-icon">▦</div><h3>DCA</h3><p>Develop practical computer application knowledge for everyday tasks.</p><span class="course-tag">Computer applications</span></article>
+          <article class="course-card"><div class="course-icon">✧</div><h3>ADCA</h3><p>Explore a broader range of computer applications and office skills.</p><span class="course-tag">Advanced applications</span></article>
+          <article class="course-card"><div class="course-icon">▤</div><h3>MS Excel</h3><p>Learn spreadsheet skills for organizing information and working with data.</p><span class="course-tag">Office productivity</span></article>
+          <article class="course-card"><div class="course-icon">▣</div><h3>Tally</h3><p>Learn the basics of accounting software and business record keeping.</p><span class="course-tag">Accounting software</span></article>
+          <article class="course-card"><div class="course-icon">◎</div><h3>Other Computer Skills</h3><p>Contact the center to ask about additional courses and available batches.</p><span class="course-tag">Ask for details</span></article>
         </div>
       </div>
     </section>
 
-    <section class="section admission-section" id="admission">
-      <div class="container admission-grid">
-        <div><div class="section-kicker">TAKE THE FIRST STEP <span></span></div><h2>Ready to start<br><em>learning?</em></h2><p>Send an enquiry and our center can get back to you with course details.</p></div>
-        <form class="enquiry-form" id="enquiryForm">
-          <div class="form-row"><label for="studentName">Your name</label><input id="studentName" name="name" type="text" placeholder="Enter your full name" required></div>
-          <div class="form-row"><label for="studentPhone">Mobile number</label><input id="studentPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number" required></div>
-          <div class="form-row"><label for="courseChoice">Course of interest</label><select id="courseChoice" name="course" required><option value="">Select a course</option><option>CCC</option><option>DCA</option><option>ADCA</option><option>Tally</option><option>Advanced Excel</option><option>Typing</option></select></div>
-          <button class="btn btn-gold form-submit" type="submit">Prepare WhatsApp Enquiry <span>↗</span></button>
-          <p class="form-hint">Your enquiry will open in WhatsApp for you to send.</p>
-        </form>
+    <section class="section features" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why learn with us</span>
+          <h2>Learning built around your progress</h2>
+          <p>Build confidence one skill at a time with a practical approach to learning.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span>✦</span><h3>Practical Learning</h3><p>Focus on understanding concepts and practising useful skills.</p></article>
+          <article class="feature"><span>▣</span><h3>Useful Computer Skills</h3><p>Explore computer applications that support study and everyday work.</p></article>
+          <article class="feature"><span>↗</span><h3>Keep Growing</h3><p>Take the next step in your learning journey with confidence.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="container contact-grid">
-        <div><div class="section-kicker">VISIT OR CONTACT US <span></span></div><h2>Let's talk about<br><em>your next step.</em></h2></div>
-        <div class="contact-details">
-          <div class="contact-item"><span class="contact-icon">⌖</span><div><small>OUR LOCATION</small><strong>Lambhua, Sultanpur,<br>Uttar Pradesh, India</strong></div></div>
-          <div class="contact-item"><span class="contact-icon">✉</span><div><small>PHONE / WHATSAPP</small><strong>Add your center's mobile number</strong><p>Update the WhatsApp number in script.js before publishing.</p></div></div>
-          <a class="btn btn-outline contact-btn" href="https://www.google.com/maps/search/?api=1&query=Lambhua%2C+Sultanpur%2C+Uttar+Pradesh" target="_blank" rel="noopener">Find our location <span>↗</span></a>
+    <section class="section section-white">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Ready to start learning?</h2><p>Contact the center to ask about courses and current admissions.</p></div>
+          <a class="btn" href="#contact">Enquire Now ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Contact Our Center</h2>
+          <p>Ask about courses, batches, fees and admission details.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Dr. J.P. Tripathi Management &amp; Technology Center</h3>
+            <p>We welcome your questions about learning opportunities at our center.</p>
+            <div class="contact-item"><small>Address</small>Lambhua, Sultanpur, Uttar Pradesh, India</div>
+            <div class="contact-item"><small>Courses</small>CCC • DCA • ADCA • Excel • Tally</div>
+            <div class="contact-item"><small>Phone / WhatsApp</small><span>Center contact number to be added</span></div>
+            <div class="contact-item"><small>Email</small><span>Center email address to be added</span></div>
+          </div>
+          <form class="contact-form" id="enquiryForm">
+            <h3>Send an enquiry</h3>
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+              <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" inputmode="tel" required placeholder="Enter your phone number"></div>
+            </div>
+            <div class="field"><label for="course">Course interested in</label>
+              <select id="course" name="course" required>
+                <option value="">Select a course</option><option>CCC</option><option>DCA</option><option>ADCA</option><option>MS Excel</option><option>Tally</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Write your question (optional)"></textarea></div>
+            <button class="btn" type="submit">Prepare Enquiry ↗</button>
+            <p class="form-note">This button prepares an enquiry message on your device. It does not send or store your information on this website.</p>
+            <p id="formStatus" class="form-note" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">JP</span><span class="brand-copy"><strong>DR. J.P. TRIPATHI</strong><small>MANAGEMENT & TECHNOLOGY CENTER</small></span></a><p>© <span id="year"></span> Dr. J.P. Tripathi Management & Technology Center. All rights reserved.</p><a href="#home" class="back-top">BACK TO TOP ↑</a></div></footer>
-  <script src="script.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="year"></span> <strong>Dr. J.P. Tripathi Management &amp; Technology Center</strong></span>
+      <span>Lambhua, Sultanpur, Uttar Pradesh</span>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500));
+    backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+    document.getElementById('enquiryForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const message = [
+        'Website enquiry - Dr. J.P. Tripathi Management & Technology Center',
+        'Name: ' + form.get('name'),
+        'Phone: ' + form.get('phone'),
+        'Course: ' + form.get('course'),
+        'Message: ' + (form.get('message') || 'Not provided')
+      ].join('\n');
+      const status = document.getElementById('formStatus');
+      if (navigator.share) {
+        navigator.share({title:'Course enquiry', text:message}).then(() => {
+          status.textContent = 'Share sheet opened. Choose a messaging app to send your enquiry.';
+        }).catch(() => { status.textContent = 'You can copy the enquiry details and send them to the center.'; });
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(message).then(() => {
+          status.textContent = 'Enquiry details copied. You can paste them into a message to the center.';
+        }).catch(() => { status.textContent = 'Please copy your enquiry details and send them to the center.'; });
+      } else {
+        status.textContent = 'Please copy your enquiry details and send them to the center.';
+        window.prompt('Copy your enquiry:', message);
+      }
+    });
+  </script>
 </body>
 </html>
-DR. J.P. TRIPATHI MANAGEMENT & TECHNOLOGY CENTER WEBSITE
 
-FILES
-- index.html : website content
-- style.css  : black & gold responsive design
-- script.js  : mobile navigation and WhatsApp enquiry form
-
-BEFORE PUBLISHING
-1. Open script.js.
-2. Replace 91XXXXXXXXXX with the center's WhatsApp number, including country code 91.
-   Example format: 919876543210 (digits only; do not add + or spaces).
-3. In index.html, replace "Add your center's mobile number" with the actual contact number.
-4. Check the center name spelling and all course details.
-5. Open index.html in a browser to preview.
-
-PUBLISH FREE WITH GITHUB PAGES
-1. Sign in at https://github.com/
-2. Create a new public repository, for example: dr-jp-computer-center
-3. Upload index.html, style.css, and script.js to the repository root.
-4. Open repository Settings -> Pages.
-5. Under Build and deployment, select Deploy from a branch.
-6. Choose branch main and folder /(root), then Save.
-7. Wait for GitHub Pages to publish. Your site URL will look like:
-   https://YOUR-USERNAME.github.io/dr-jp-computer-center/
-
-This is a static website. The enquiry form opens WhatsApp; it does not store submissions in a database.
